@@ -114,25 +114,37 @@ hr{border:0;border-top:1px solid #e5edf4;margin:22px 0}
 </section>
 
 <section id="paymentSection" class="hidden">
-<h2>Effectuer mon paiement</h2>
-<div class="grid">
-<div class="item"><h3>MTN Mobile Money</h3><strong>+229 01 90 23 66 08</strong></div>
-<div class="item"><h3>Moov Money</h3><strong>+229 01 58 18 22 26</strong></div>
-</div>
-<form id="paymentForm">
-<label>Mon inscription</label>
-<select id="paymentEnrollment" required></select>
-<label>Moyen de paiement</label>
-<select id="paymentMethod" required>
-<option value="">Choisir</option>
-<option value="MTN_MOMO">MTN Mobile Money</option>
-<option value="MOOV_MONEY">Moov Money</option>
-</select>
-<button>Envoyer ma demande de paiement</button>
-</form>
-<div id="paymentMessage" class="message hidden"></div>
-<p class="muted">L'administrateur vérifiera le paiement avant de valider l'accès à la formation.</p>
+  <h2>Effectuer mon paiement</h2>
+
+  <div class="grid">
+    <div class="item">
+      <h3>Moov Money</h3>
+      <strong>+229 01 58 18 22 26</strong>
+      <p class="muted">
+        Effectuez votre transfert Moov Money.
+        Votre accès sera ouvert après vérification du paiement par l'administrateur.
+      </p>
+    </div>
+  </div>
+
+  <form id="paymentForm">
+    <label>Mon inscription</label>
+    <select id="paymentEnrollment" required></select>
+
+    <label>Moyen de paiement</label>
+    <select id="paymentMethod" required>
+      <option value="MOOV_MONEY">Moov Money</option>
+    </select>
+
+    <button type="submit">Envoyer ma demande de paiement</button>
+  </form>
+
+  <div id="paymentMessage" class="message hidden"></div>
+  <p class="muted">
+    L'administrateur vérifiera le paiement avant de valider l'accès à la formation.
+  </p>
 </section>
+
 
 <section id="coursesSection" class="hidden">
 <h2>Mes cours et modules</h2>
@@ -406,12 +418,37 @@ $("signupForm").addEventListener("submit",async e => {
   } finally { button.disabled = false; }
 });
 
-$("loginForm").addEventListener("submit",async e => {
+$("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
   clearMsg("loginMessage");
+
   const button = e.submitter;
   button.disabled = true;
+
   try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email: $("loginEmail").value.trim(),
+      password: $("loginPassword").value
+    });
+
+    if (error) throw error;
+    if (!data.user) throw new Error("Connexion impossible. Réessayez.");
+
+    await chargerSession();
+
+    $("welcome").textContent =
+      "Connexion réussie. Bienvenue, " +
+      (data.user.user_metadata?.full_name || data.user.email || "élève") +
+      " !";
+
+    $("accountSection").scrollIntoView({ behavior: "smooth" });
+
+  } catch (err) {
+    msg("loginMessage", err.message, true);
+  } finally {
+    button.disabled = false;
+  }
+});
     const {error} = await db.auth.signInWithPassword({
       email:$("loginEmail").value.trim(),
       password:$("loginPassword").value
