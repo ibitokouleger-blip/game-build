@@ -449,17 +449,6 @@ $("loginForm").addEventListener("submit", async e => {
     button.disabled = false;
   }
 });
-    const {error} = await db.auth.signInWithPassword({
-      email:$("loginEmail").value.trim(),
-      password:$("loginPassword").value
-    });
-    if (error) throw error;
-    await chargerSession();
-    msg("loginMessage",isAdmin ? "Connexion administrateur réussie." : "Connexion réussie.");
-  } catch(err) {
-    msg("loginMessage",err.message,true);
-  } finally { button.disabled = false; }
-});
 
 $("logoutButton").addEventListener("click",async () => {
   const {error} = await db.auth.signOut();
