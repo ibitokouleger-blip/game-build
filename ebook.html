@@ -2,83 +2,148 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agriculture & Élevage | GAME BUILD</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Arial,sans-serif;background:#f3f6f2;color:#243329}
-    header{background:#176b3a;color:white;padding:25px 15px;text-align:center}
-    main{max-width:650px;margin:25px auto;padding:20px}
-    .card{background:white;padding:22px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 12px #00000012}
-    h1,h2{margin-top:0}
-    .price{font-size:30px;font-weight:bold;color:#176b3a}
-    input,button{width:100%;padding:13px;margin:8px 0;border-radius:8px;font-size:16px}
-    input{border:1px solid #ccc}
-    button{border:0;background:#176b3a;color:white;font-weight:bold;cursor:pointer}
-    button.secondary{background:#555}
-    .hidden{display:none}
-    .info{background:#edf7ed;padding:13px;border-radius:8px}
-    .item{border:1px solid #ddd;padding:13px;border-radius:9px;margin:10px 0}
-    small{color:#666}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAME BUILD - E-BOOK AGRICULTURE ET ÉLEVAGE</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f6f2;
+  color:#243329;
+  text-transform:uppercase;
+}
+header{
+  background:#176b3a;
+  color:white;
+  padding:25px 15px;
+  text-align:center;
+}
+main{max-width:650px;margin:25px auto;padding:20px}
+.card{
+  background:white;
+  padding:22px;
+  border-radius:14px;
+  margin-bottom:18px;
+  box-shadow:0 3px 12px #00000012;
+}
+h1,h2{margin-top:0}
+.price{font-size:30px;font-weight:bold;color:#176b3a}
+input,button{
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border-radius:8px;
+  font-size:16px;
+  text-transform:uppercase;
+}
+input{border:1px solid #ccc}
+button{
+  border:0;
+  background:#176b3a;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+button.secondary{background:#555}
+button:disabled{opacity:.6}
+.hidden{display:none}
+.info{
+  background:#edf7ed;
+  padding:13px;
+  border-radius:8px;
+  line-height:1.8;
+}
+.item{
+  border:1px solid #ddd;
+  padding:13px;
+  border-radius:9px;
+  margin:10px 0;
+}
+small{color:#666}
+</style>
 </head>
+
 <body>
 <header>
   <h1>GAME BUILD</h1>
-  <p>Apprendre, créer et construire son avenir</p>
+  <p>APPRENDRE, CRÉER ET CONSTRUIRE SON AVENIR</p>
 </header>
 
 <main>
-  <section class="card">
-    <h2>Agriculture & Élevage</h2>
-    <p><strong>Le guide pratique pour démarrer, produire et mieux gérer une activité agricole.</strong></p>
-    <p>Découvre des conseils pratiques sur l'agriculture, les cultures, l'élevage, les soins aux animaux et la gestion de ton activité.</p>
-    <p class="price">2 500 FCFA</p>
-    <div class="info">
-      <strong>Paiement par Moov Money uniquement</strong><br>
-      Numéro de paiement : <strong>01 58 18 22 26</strong><br>
-      Montant à envoyer : <strong>2 500 FCFA</strong>
-    </div>
-  </section>
 
-  <section class="card">
-    <h2>Demander mon e-book</h2>
-    <p>Après ton paiement, remplis ce formulaire. L'accès sera donné après vérification du paiement par l'administrateur.</p>
-    <form id="achatForm">
-      <input id="nom" placeholder="Nom complet" required>
-      <input id="telephone" placeholder="Ton numéro de téléphone" required>
-      <input id="email" type="email" placeholder="Adresse e-mail (facultatif)">
-      <input id="reference" placeholder="Référence de la transaction Moov" required>
-      <button type="submit" id="envoyer">Envoyer ma demande</button>
-    </form>
-    <p id="message"></p>
-  </section>
+<section class="card">
+  <h2>E-BOOK AGRICULTURE & ÉLEVAGE</h2>
+  <p><strong>LE GUIDE PRATIQUE POUR DÉMARRER, PRODUIRE ET MIEUX GÉRER UNE ACTIVITÉ AGRICOLE.</strong></p>
+  <p>DÉCOUVRE DES CONSEILS PRATIQUES SUR L'AGRICULTURE, LES CULTURES, L'ÉLEVAGE, LES SOINS AUX ANIMAUX ET LA GESTION DE TON ACTIVITÉ.</p>
+  <p class="price">2 500 FCFA</p>
 
-  <section class="card">
-    <h2>Espace administrateur</h2>
-    <div id="connexion">
-      <input id="adminEmail" type="email" placeholder="E-mail administrateur">
-      <input id="adminPassword" type="password" placeholder="Mot de passe">
-      <button id="login">Connexion administrateur</button>
-      <p id="loginMessage"></p>
-    </div>
+  <div class="info">
+    <strong>PAIEMENT PAR MOOV MONEY UNIQUEMENT</strong><br>
+    NUMÉRO MOOV MONEY :
+    <strong id="numeroMoov">01 58 18 22 26</strong><br>
+    MONTANT À ENVOYER : <strong>2 500 FCFA</strong>
+    <button type="button" id="copierNumero" class="secondary">COPIER LE NUMÉRO MOOV</button>
+    <p id="copieMessage"></p>
+  </div>
+</section>
 
-    <div id="adminPanel" class="hidden">
-      <h3>Gestion des ventes</h3>
-      <p>Les demandes ci-dessous sont privées et réservées à l'administrateur.</p>
-      <button id="charger" class="secondary">Actualiser les demandes</button>
+<section class="card">
+  <h2>ÉTAPE 1 : EFFECTUE TON PAIEMENT</h2>
+  <p>FAIS D'ABORD TON DÉPÔT DE 2 500 FCFA SUR LE NUMÉRO MOOV MONEY AFFICHÉ CI-DESSUS.</p>
+  <p>APRÈS TON PAIEMENT, OUVRE LE MESSAGE DE CONFIRMATION MOOV MONEY ET COPIE LA RÉFÉRENCE DE TRANSACTION.</p>
+  <button type="button" id="paiementEffectue">J'AI EFFECTUÉ LE PAIEMENT</button>
+</section>
 
-      <h3>Importer le PDF de l'e-book</h3>
-      <input type="file" id="pdfFile" accept="application/pdf">
-      <button id="uploadPdf">Importer le PDF privé</button>
-      <p id="uploadMessage"></p>
+<section class="card hidden" id="formulaireAchat">
+  <h2>ÉTAPE 2 : INSCRIPTION</h2>
+  <p>REVIENS ICI ET REMPLIS LE FORMULAIRE. COLLE LA RÉFÉRENCE DE TRANSACTION QUE TU AS COPIÉE.</p>
 
-      <div id="listeAchats"></div>
-      <button id="logout" class="secondary">Déconnexion</button>
-    </div>
-  </section>
+  <form id="achatForm">
+    <input id="nom" placeholder="TON NOM COMPLET" required>
+    <input id="telephone" type="tel" placeholder="TON NUMÉRO DE TÉLÉPHONE" required>
+    <input id="email" type="email" placeholder="TON ADRESSE E-MAIL" required>
+    <input id="reference" placeholder="RÉFÉRENCE DE TRANSACTION MOOV" required>
+    <button type="submit" id="envoyer">ENVOYER MON INSCRIPTION</button>
+  </form>
+
+  <p id="message"></p>
+</section>
+
+<section class="card">
+  <h2>ÉTAPE 3 : VALIDATION ET RÉCEPTION</h2>
+  <p>TON INSCRIPTION SERA ENREGISTRÉE ET RESTERA EN ATTENTE DE VÉRIFICATION.</p>
+  <p>APRÈS AVOIR VÉRIFIÉ TON PAIEMENT, GAME BUILD VALIDE TON INSCRIPTION ET T'ENVOIE LE LIEN PRIVÉ DE TÉLÉCHARGEMENT PAR E-MAIL.</p>
+  <strong>MERCI DE FAIRE CONFIANCE À GAME BUILD !</strong>
+</section>
+
+<section class="card">
+  <h2>ESPACE ADMINISTRATEUR</h2>
+
+  <div id="connexion">
+    <input id="adminEmail" type="email" placeholder="E-MAIL ADMINISTRATEUR">
+    <input id="adminPassword" type="password" placeholder="MOT DE PASSE">
+    <button id="login">CONNEXION ADMINISTRATEUR</button>
+    <p id="loginMessage"></p>
+  </div>
+
+  <div id="adminPanel" class="hidden">
+    <h3>GESTION DES VENTES</h3>
+    <p>LES DEMANDES SONT RÉSERVÉES À L'ADMINISTRATEUR.</p>
+    <button id="charger" class="secondary">ACTUALISER LES DEMANDES</button>
+
+    <h3>IMPORTER LE PDF DE L'E-BOOK</h3>
+    <input type="file" id="pdfFile" accept="application/pdf">
+    <button id="uploadPdf">IMPORTER LE PDF PRIVÉ</button>
+    <p id="uploadMessage"></p>
+
+    <div id="listeAchats"></div>
+    <button id="logout" class="secondary">DÉCONNEXION</button>
+  </div>
+</section>
+
 </main>
 
 <script>
@@ -86,18 +151,36 @@ const SUPABASE_URL = "https://fxurcqxueqcprskbmvcb.supabase.co";
 const SUPABASE_KEY = "sb_publishable_wlkUpKMnmluDJNDd3-YHpw_zGz0e0G3";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 const $ = id => document.getElementById(id);
 
+// COPIER LE NUMÉRO MOOV
+$("copierNumero").addEventListener("click", async () => {
+  const numero = $("numeroMoov").textContent.trim();
+  try {
+    await navigator.clipboard.writeText(numero);
+    $("copieMessage").textContent = "NUMÉRO COPIÉ AVEC SUCCÈS.";
+  } catch(e) {
+    prompt("COPIE LE NUMÉRO MOOV MONEY :", numero);
+  }
+});
+
+// AFFICHER LE FORMULAIRE APRÈS LE PAIEMENT
+$("paiementEffectue").addEventListener("click", () => {
+  $("formulaireAchat").classList.remove("hidden");
+  $("formulaireAchat").scrollIntoView({behavior:"smooth"});
+});
+
+// ENREGISTRER LA DEMANDE
 $("achatForm").addEventListener("submit", async e => {
   e.preventDefault();
+
   $("envoyer").disabled = true;
-  $("message").textContent = "Envoi en cours...";
+  $("message").textContent = "ENVOI DE TON INSCRIPTION...";
 
   const {error} = await db.from("ebook_achats").insert({
     nom: $("nom").value.trim(),
     telephone: $("telephone").value.trim(),
-    email: $("email").value.trim() || null,
+    email: $("email").value.trim(),
     reference_transaction: $("reference").value.trim(),
     methode: "MOOV_MONEY",
     montant_fcfa: 2500,
@@ -106,38 +189,41 @@ $("achatForm").addEventListener("submit", async e => {
 
   $("envoyer").disabled = false;
 
-  if(error){
-    $("message").textContent = "Erreur : " + error.message;
+  if(error) {
+    $("message").textContent = "ERREUR : " + error.message;
   } else {
-    $("message").textContent = "Demande envoyée. Ton paiement sera vérifié avant la remise de l'e-book.";
+    $("message").textContent =
+      "INSCRIPTION ENREGISTRÉE. TON PAIEMENT SERA VÉRIFIÉ AVANT LA VALIDATION.";
     $("achatForm").reset();
   }
 });
 
 let adminUser = null;
 
+// CONNEXION ADMINISTRATEUR
 $("login").addEventListener("click", async () => {
-  $("loginMessage").textContent = "Connexion...";
+  $("loginMessage").textContent = "CONNEXION...";
+
   const {data,error} = await db.auth.signInWithPassword({
     email: $("adminEmail").value.trim(),
     password: $("adminPassword").value
   });
 
-  if(error){
-    $("loginMessage").textContent = "Connexion impossible : " + error.message;
+  if(error) {
+    $("loginMessage").textContent = "CONNEXION IMPOSSIBLE : " + error.message;
     return;
   }
 
   const {data:admin,error:adminError} = await db
     .from("admins")
     .select("id,role")
-    .eq("id", data.user.id)
-    .eq("role", "admin")
+    .eq("id",data.user.id)
+    .eq("role","admin")
     .maybeSingle();
 
-  if(adminError || !admin){
+  if(adminError || !admin) {
     await db.auth.signOut();
-    $("loginMessage").textContent = "Accès administrateur non autorisé.";
+    $("loginMessage").textContent = "ACCÈS ADMINISTRATEUR NON AUTORISÉ.";
     return;
   }
 
@@ -147,24 +233,25 @@ $("login").addEventListener("click", async () => {
   chargerAchats();
 });
 
-async function chargerAchats(){
+// CHARGER LES DEMANDES
+async function chargerAchats() {
   const zone = $("listeAchats");
-  zone.textContent = "Chargement...";
+  zone.textContent = "CHARGEMENT...";
 
   const {data,error} = await db
     .from("ebook_achats")
     .select("*")
     .order("created_at",{ascending:false});
 
-  if(error){
-    zone.textContent = "Erreur de chargement : " + error.message;
+  if(error) {
+    zone.textContent = "ERREUR DE CHARGEMENT : " + error.message;
     return;
   }
 
   zone.innerHTML = "";
 
-  if(!data || data.length === 0){
-    zone.textContent = "Aucune demande pour le moment.";
+  if(!data || data.length === 0) {
+    zone.textContent = "AUCUNE DEMANDE POUR LE MOMENT.";
     return;
   }
 
@@ -174,32 +261,32 @@ async function chargerAchats(){
 
     const details = document.createElement("div");
     details.textContent =
-      "Nom : " + a.nom +
-      "\nTéléphone : " + a.telephone +
-      "\nE-mail : " + (a.email || "Non fourni") +
-      "\nRéférence : " + a.reference_transaction +
-      "\nMontant : " + a.montant_fcfa + " FCFA" +
-      "\nStatut : " + a.statut;
+      "NOM : " + a.nom +
+      "\nTÉLÉPHONE : " + a.telephone +
+      "\nE-MAIL : " + (a.email || "NON FOURNI") +
+      "\nRÉFÉRENCE : " + a.reference_transaction +
+      "\nMONTANT : " + a.montant_fcfa + " FCFA" +
+      "\nSTATUT : " + a.statut;
 
     details.style.whiteSpace = "pre-line";
     item.appendChild(details);
 
-    if(a.statut === "en_attente"){
+    if(a.statut === "en_attente") {
       const valider = document.createElement("button");
-      valider.textContent = "Valider après vérification du paiement";
+      valider.textContent = "VALIDER APRÈS VÉRIFICATION DU PAIEMENT";
       valider.addEventListener("click", () => changerStatut(a.id,"valide"));
       item.appendChild(valider);
 
       const refuser = document.createElement("button");
-      refuser.textContent = "Refuser la demande";
+      refuser.textContent = "REFUSER LA DEMANDE";
       refuser.className = "secondary";
       refuser.addEventListener("click", () => changerStatut(a.id,"refuse"));
       item.appendChild(refuser);
     }
 
-    if(a.statut === "valide"){
+    if(a.statut === "valide") {
       const lien = document.createElement("button");
-      lien.textContent = "Créer le lien privé de téléchargement";
+      lien.textContent = "CRÉER LE LIEN PRIVÉ DE TÉLÉCHARGEMENT";
       lien.addEventListener("click", () => creerLien(a));
       item.appendChild(lien);
     }
@@ -208,8 +295,9 @@ async function chargerAchats(){
   });
 }
 
-async function changerStatut(id,statut){
-  if(!confirm("Confirmer cette opération ?")) return;
+// VALIDER OU REFUSER UNE DEMANDE
+async function changerStatut(id,statut) {
+  if(!confirm("CONFIRMER CETTE OPÉRATION ?")) return;
 
   const {error} = await db.from("ebook_achats")
     .update({
@@ -219,59 +307,66 @@ async function changerStatut(id,statut){
     })
     .eq("id",id);
 
-  if(error){
-    alert("Erreur : " + error.message);
+  if(error) {
+    alert("ERREUR : " + error.message);
     return;
   }
 
-  alert("Statut mis à jour.");
+  alert("STATUT MIS À JOUR.");
   chargerAchats();
 }
 
 $("charger").addEventListener("click",chargerAchats);
 
-$("uploadPdf").addEventListener("click",async ()=>{
+// IMPORTER LE PDF
+$("uploadPdf").addEventListener("click",async () => {
   const file = $("pdfFile").files[0];
-  if(!file){
-    $("uploadMessage").textContent = "Choisis d'abord ton fichier PDF.";
-    return;
-  }
-  if(file.type !== "application/pdf"){
-    $("uploadMessage").textContent = "Le fichier doit être un PDF.";
-    return;
-  }
-  if(file.size > 10 * 1024 * 1024){
-    $("uploadMessage").textContent = "Le PDF doit faire moins de 10 Mo.";
+
+  if(!file) {
+    $("uploadMessage").textContent = "CHOISIS D'ABORD TON FICHIER PDF.";
     return;
   }
 
-  $("uploadMessage").textContent = "Importation...";
+  if(file.type !== "application/pdf") {
+    $("uploadMessage").textContent = "LE FICHIER DOIT ÊTRE UN PDF.";
+    return;
+  }
+
+  if(file.size > 10 * 1024 * 1024) {
+    $("uploadMessage").textContent = "LE PDF DOIT FAIRE MOINS DE 10 MO.";
+    return;
+  }
+
+  $("uploadMessage").textContent = "IMPORTATION...";
+
   const {error} = await db.storage.from("ebook-prive")
     .upload("guide-agriculture-elevage.pdf",file,{upsert:true});
 
   $("uploadMessage").textContent = error
-    ? "Erreur : " + error.message
-    : "PDF importé dans le stockage privé.";
+    ? "ERREUR : " + error.message
+    : "PDF IMPORTÉ DANS LE STOCKAGE PRIVÉ.";
 });
 
-async function creerLien(achat){
+// CRÉER LE LIEN PRIVÉ
+async function creerLien(achat) {
   const {data,error} = await db.storage.from("ebook-prive")
     .createSignedUrl("guide-agriculture-elevage.pdf",86400);
 
-  if(error){
-    alert("Impossible de créer le lien. Vérifie que le PDF a été importé. " + error.message);
+  if(error) {
+    alert("IMPOSSIBLE DE CRÉER LE LIEN. VÉRIFIE QUE LE PDF A ÉTÉ IMPORTÉ. " + error.message);
     return;
   }
 
-  try{
+  try {
     await navigator.clipboard.writeText(data.signedUrl);
-    alert("Lien privé copié. Tu peux l'envoyer à l'acheteur : " + (achat.email || achat.telephone));
-  }catch(e){
-    prompt("Copie ce lien privé et envoie-le à l'acheteur :",data.signedUrl);
+    alert("LIEN PRIVÉ COPIÉ. ENVOIE-LE À L'ACHETEUR : " + (achat.email || achat.telephone));
+  } catch(e) {
+    prompt("COPIE CE LIEN PRIVÉ ET ENVOIE-LE À L'ACHETEUR :",data.signedUrl);
   }
 }
 
-$("logout").addEventListener("click",async ()=>{
+// DÉCONNEXION
+$("logout").addEventListener("click",async () => {
   await db.auth.signOut();
   adminUser = null;
   $("adminPanel").classList.add("hidden");
@@ -279,4 +374,5 @@ $("logout").addEventListener("click",async ()=>{
 });
 </script>
 </body>
-</html>
+  </html>
+  
